@@ -18,20 +18,20 @@
             </div>
         </header>
 
-        <h1 style="font-size: 28px; margin-bottom: 5px;">Establecer Nueva Meta</h1>
-        <p style="color: var(--text-dim); margin-bottom: 25px;">Tracemos tu próximo hito financiero...</p>
+        <h1 class="page-title">Establecer Nueva Meta</h1>
+        <p class="page-subtitle">Tracemos tu próximo hito financiero...</p>
 
         <!-- SECCIÓN: LA META -->
         <div class="card">
-            <h3 style="margin-top: 0; display: flex; align-items: center; gap: 10px; font-size: 18px;">
+            <h3 class="card-title-icon">
                 <span>🚩</span> La Meta
             </h3>
-            <hr style="border: 0; border-top: 1px solid #2c2c2c; margin: 15px 0;">
+            <hr class="divider">
             
-            <label style="color: var(--text-dim); font-size: 12px; font-weight: bold;">Nombre de la Meta</label>
+            <label class="form-label">Nombre de la Meta</label>
             <input type="text" placeholder="ej., MacBook Pro, Vacaciones">
             
-            <label style="color: var(--text-dim); font-size: 12px; font-weight: bold; margin-top: 15px; display: block;">Monto Objetivo</label>
+            <label class="form-label mt-15">Monto Objetivo</label>
             <div class="input-with-icon">
                 <span class="icon">$</span>
                 <input type="number" placeholder="0.00">
@@ -40,19 +40,19 @@
 
         <!-- SECCIÓN: FINANZAS BASE -->
         <div class="card">
-            <h3 style="margin-top: 0; display: flex; align-items: center; gap: 10px; font-size: 18px;">
+            <h3 class="card-title-icon">
                 <span>🏛️</span> Finanzas Base
             </h3>
-            <hr style="border: 0; border-top: 1px solid #2c2c2c; margin: 15px 0;">
-            <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 15px;">Esto nos ayuda a calcular un cronograma realista para tu meta.</p>
+            <hr class="divider">
+            <p class="form-description">Esto nos ayuda a calcular un cronograma realista para tu meta.</p>
             
-            <label style="color: var(--text-dim); font-size: 12px; font-weight: bold;">Ingreso Semanal Promedio</label>
+            <label class="form-label">Ingreso Semanal Promedio</label>
             <div class="input-with-icon">
                 <span class="icon">💵</span>
                 <input type="number" placeholder="0.00">
             </div>
             
-            <label style="color: var(--text-dim); font-size: 12px; font-weight: bold; margin-top: 15px; display: block;">Gastos Fijos Semanales</label>
+            <label class="form-label mt-15">Gastos Fijos Semanales</label>
             <div class="input-with-icon">
                 <span class="icon">🧾</span>
                 <input type="number" placeholder="0.00">
@@ -62,9 +62,9 @@
         <!-- ESTIMACIÓN INTELIGENTE -->
         <div class="info-badge">
             <span class="lightbulb">💡</span>
-            <div>
-                <p><strong>Estimación Inteligente</strong></p>
-                <p style="color: var(--text-dim);">Una vez que ingreses tus datos, estimaremos tu fecha de finalización basándonos en una tasa de ahorro sugerida del 20% de tus ingresos disponibles.</p>
+            <div class="info-badge-content">
+                <p class="info-badge-title">Estimación Inteligente</p>
+                <p class="info-badge-text">Una vez que ingreses tus datos, estimaremos tu fecha de finalización basándonos en una tasa de ahorro sugerida del 20% de tus ingresos disponibles.</p>
             </div>
         </div>
 
@@ -78,10 +78,10 @@
 
     <!-- NAVBAR INFERIOR -->
     <nav class="bottom-nav">
-        <a href="/inicio" class="nav-item">🏠<br>Inicio</a>
-        <a href="/escanear" class="nav-item">📷<br>Escanear</a>
-        <a href="/auditoria" class="nav-item">📊<br>Auditoría</a>
-        <a href="/meta" class="nav-item active">⚙️<br>Config</a>
+        <a href="{{ url_for('inicio') }}" class="nav-item">🏠<br>Inicio</a>
+        <a href="{{ url_for('escanear') }}" class="nav-item">📷<br>Escanear</a>
+        <a href="{{ url_for('auditoria') }}" class="nav-item">📊<br>Auditoría</a>
+        <a href="{{ url_for('meta') }}" class="nav-item active">⚙️<br>Config</a>
     </nav>
 </body>
 </html>

@@ -1,4 +1,3 @@
-/* static/css/style.css */
 :root {
     --bg-color: #121212;
     --card-bg: #1e1e1e;
@@ -173,6 +172,7 @@ body {
 
 .nav-item.active {
     color: var(--primary);
+    font-weight: bold;
 }
 
 /* ------------ Estilos para la Interfaz de Escaneo -------------- */
@@ -477,4 +477,190 @@ input:focus {
 /* Para que los iconos dentro de los inputs no se muevan */
 .input-with-icon input {
     padding-left: 45px; 
+}
+
+/* --- Nuevas clases para Dashboard (Legibilidad) --- */
+
+.label-caps {
+    color: var(--text-dim);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.main-goal-title {
+    margin: 10px 0 20px 0;
+    font-size: 28px;
+}
+
+.text-primary-color {
+    color: var(--primary);
+}
+
+.section-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 10px;
+}
+
+.section-title-group.space-between {
+    justify-content: space-between;
+    margin-left: 0;
+    margin-bottom: 10px;
+}
+
+.link-action {
+    font-size: 12px;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.no-margin-bottom {
+    margin-bottom: 0 !important;
+}
+
+.small-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin: 0;
+}
+
+.value-highlight {
+    font-weight: bold;
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+.value-highlight.positive {
+    color: var(--primary);
+}
+
+.micro-text {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin: 0;
+}
+
+.activity-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.activity-name {
+    margin: 0;
+    font-weight: 500;
+}
+
+.activity-meta {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-dim);
+}
+
+.bg-primary-icon {
+    background: var(--primary) !important;
+    color: #121212;
+}
+
+
+/* --- Nuevas clases para Auditoría y Textos Generales --- */
+
+.page-title {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.page-subtitle {
+    color: var(--text-dim);
+    margin-bottom: 25px;
+}
+
+.card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-title-simple {
+    margin: 0;
+    font-size: 18px;
+}
+
+.status-icon-warning {
+    color: var(--danger);
+    font-size: 20px;
+}
+
+.delay-description {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    padding: 0 10px;
+}
+
+.section-header-row {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 10px;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.text-dim-small {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+/* --- Clases para Formularios y Configuración de Meta --- */
+
+.card-title-icon {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid #2c2c2c;
+    margin: 15px 0;
+}
+
+.form-label {
+    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: bold;
+    display: block;
+}
+
+.form-description {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 15px;
+}
+
+.mt-15 {
+    margin-top: 15px !important;
+}
+
+.info-badge-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-badge-title {
+    font-weight: bold;
+    margin: 0;
+}
+
+.info-badge-text {
+    color: var(--text-dim) !important;
+    margin: 5px 0 0 0 !important;
 }
