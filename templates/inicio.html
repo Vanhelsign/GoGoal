@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Go-Goal | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-section">
+                <span>🟢</span> Go-Goal
+            </div>
+            <div class="user-section">
+                <span class="user-avatar">👤</span>
+            </div>
+        </header>
+
+        <!-- TARJETA META PRINCIPAL -->
+        <div class="card">
+            <div class="goal-header">
+                <span style="color:var(--text-dim); font-size:11px; font-weight:bold; letter-spacing:1px;">PRIMARY GOAL</span>
+                <div class="goal-status">● En marcha</div>
+            </div>
+            
+            <h1 style="margin: 10px 0 20px 0; font-size: 28px;">Auto Nuevo</h1>
+            
+            <div class="goal-info">
+                <span class="current-amount">$15,750</span>
+                <span class="total-amount">of $35,000</span>
+            </div>
+            
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 45%;"></div>
+            </div>
+            
+            <div class="progress-text">
+                <span>45% Completed</span>
+                <span style="color:var(--primary);">Est. June 2025</span>
+            </div>
+        </div>
+
+        <!-- SALUD FINANCIERA -->
+        <h3 style="margin-left: 10px; display:flex; align-items:center; gap:10px;">📉 Salud Financiera</h3>
+        <div class="card">
+            <div class="row" style="margin-bottom:0;">
+                <div class="col">
+                    <p style="font-size: 11px; color: var(--text-dim); margin:0;">Ahorro Mensual</p>
+                    <p style="color: var(--primary); font-weight: bold; font-size:18px; margin: 5px 0;">+$1,250</p>
+                    <p style="font-size: 10px; color:var(--text-dim); margin:0;">↑ 12% vs last mo</p>
+                </div>
+                <div class="col">
+                    <p style="font-size: 11px; color: var(--text-dim); margin:0;">Gastos Libres</p>
+                    <p style="color: white; font-weight: bold; font-size:18px; margin: 5px 0;">-$450</p>
+                    <p style="font-size: 10px; color:var(--text-dim); margin:0;">Bajo presupuesto</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTIVIDAD RECIENTE -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0; display:flex; align-items:center; gap:10px;">📋 Actividad Reciente</h3>
+            <a href="#" style="font-size:12px; color:var(--primary); text-decoration:none;">Ver todo</a>
+        </div>
+        <div class="card">
+            <div class="activity-item">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="activity-icon">☕</div>
+                    <div>
+                        <p style="margin:0; font-weight:500;">Cafetería</p>
+                        <p style="margin:0; font-size:11px; color:var(--text-dim);">Today, 8:45 AM</p>
+                    </div>
+                </div>
+                <span class="amount-negative">-$4.50</span>
+            </div>
+            <div class="activity-item">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="activity-icon">🛒</div>
+                    <div>
+                        <p style="margin:0; font-weight:500;">Supermercado</p>
+                        <p style="margin:0; font-size:11px; color:var(--text-dim);">Yesterday</p>
+                    </div>
+                </div>
+                <span class="amount-negative">-$85.20</span>
+            </div>
+            <div class="activity-item">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="activity-icon" style="background:var(--primary);">🏦</div>
+                    <div>
+                        <p style="margin:0; font-weight:500;">Transferencia Automática</p>
+                        <p style="margin:0; font-size:11px; color:var(--text-dim);">Oct 15</p>
+                    </div>
+                </div>
+                <span class="amount-positive">+$500.00</span>
+            </div>
+        </div>
+
+    </div> <!-- FIN CONTAINER -->
+
+    <!-- NAVBAR INFERIOR -->
+    <nav class="bottom-nav">
+        <a href="/inicio" class="nav-item active">🏠<br>Inicio</a>
+        <a href="/escanear" class="nav-item">📷<br>Escanear</a>
+        <a href="/auditoria" class="nav-item">📊<br>Auditoría</a>
+        <a href="/meta" class="nav-item">⚙️<br>Meta</a>
+    </nav>
+</body>
+</html>

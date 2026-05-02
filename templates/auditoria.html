@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go-Goal | Auditoría</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-section">
+                <span>🟢</span> Go-Goal
+            </div>
+            <div class="user-section">
+                <span class="user-avatar">👤</span>
+            </div>
+        </header>
+
+        <h1 style="font-size: 28px; margin-bottom: 5px;">Análisis de Auditoría</h1>
+        <p style="color: var(--text-dim); margin-bottom: 25px;">Revisión del impacto de tus gastos hormiga.</p>
+
+        <!-- TARJETA DE RETRASO -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0; font-size: 18px;">Retraso de la Meta</h3>
+                <span style="color: var(--danger); font-size: 20px;">⚠️</span>
+            </div>
+
+            <div class="delay-chart-container">
+                <div class="circular-progress">
+                    <div class="inner-content">
+                        <h2>+12</h2>
+                        <span>DÍAS</span>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align: center; font-size: 13px; color: var(--text-dim); line-height: 1.5; padding: 0 10px;">
+                Los gastos pequeños están retrasando tu meta de <strong>'Viaje a Japón'</strong> casi dos semanas.
+            </p>
+        </div>
+
+        <!-- LISTA DE GASTOS DETECTADOS -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h3 style="margin: 0; font-size: 18px;">Gastos Hormiga Detectados</h3>
+            <span class="badge-month">Este Mes</span>
+        </div>
+
+        <div class="card">
+            <!-- Starbucks -->
+            <div class="hormiga-item">
+                <div class="hormiga-info">
+                    <div class="hormiga-icon">☕</div>
+                    <div class="hormiga-details">
+                        <p style="font-weight: bold;">Starbucks Coffee</p>
+                        <p style="font-size: 12px; color: var(--text-dim);">14 transacciones</p>
+                    </div>
+                </div>
+                <div class="hormiga-stats">
+                    <div class="amount">-$75.00</div>
+                    <div class="impact">+3 días a la meta</div>
+                </div>
+            </div>
+
+            <!-- Transporte -->
+            <div class="hormiga-item">
+                <div class="hormiga-info">
+                    <div class="hormiga-icon">🚗</div>
+                    <div class="hormiga-details">
+                        <p style="font-weight: bold;">Transporte (Viajes cortos)</p>
+                        <p style="font-size: 12px; color: var(--text-dim);">8 transacciones</p>
+                    </div>
+                </div>
+                <div class="hormiga-stats">
+                    <div class="amount">-$92.50</div>
+                    <div class="impact">+5 días a la meta</div>
+                </div>
+            </div>
+
+            <!-- Streaming -->
+            <div class="hormiga-item">
+                <div class="hormiga-info">
+                    <div class="hormiga-icon">📺</div>
+                    <div class="hormiga-details">
+                        <p style="font-weight: bold;">Streaming sin usar</p>
+                        <p style="font-size: 12px; color: var(--text-dim);">2 servicios</p>
+                    </div>
+                </div>
+                <div class="hormiga-stats">
+                    <div class="amount">-$24.98</div>
+                    <div class="impact">+4 días a la meta</div>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- FIN CONTAINER -->
+
+    <!-- NAVBAR INFERIOR -->
+    <nav class="bottom-nav">
+        <a href="/inicio" class="nav-item">🏠<br>Inicio</a>
+        <a href="/escanear" class="nav-item">📷<br>Escanear</a>
+        <a href="/auditoria" class="nav-item active">📊<br>Auditoría</a>
+        <a href="/meta" class="nav-item">⚙️<br>Meta</a>
+    </nav>
+</body>
+</html>
