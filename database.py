@@ -5,6 +5,9 @@ def init_db():
     conexion = sqlite3.connect('database.db')
     cursor = conexion.cursor()
 
+    # Eliminamos la tabla si existe para crearla con la nueva estructura
+    cursor.execute('DROP TABLE IF EXISTS metas')
+
     # 1. Tabla de Metas: Guarda el objetivo principal
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS metas (
@@ -12,9 +15,11 @@ def init_db():
             nombre TEXT NOT NULL,
             monto_objetivo REAL NOT NULL,
             monto_actual REAL DEFAULT 0,
-            ingreso_semanal REAL,
-            gastos_fijos REAL,
-            fecha_inicio TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            ingreso_semanal REAL NOT NULL,
+            gastos_fijos REAL NOT NULL,
+            plazo_anos INTEGER DEFAULT 0,
+            plazo_meses INTEGER DEFAULT 0,
+            porcentaje_dedicacion INTEGER NOT NULL
         )
     ''')
 
@@ -22,11 +27,11 @@ def init_db():
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS gastos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            meta_id INTEGER,
-            concepto TEXT NOT NULL,
+            nombre TEXT NOT NULL,
             monto REAL NOT NULL,
-            fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (meta_id) REFERENCES metas (id)
+            categoria TEXT NOT NULL,
+            descripcion TEXT,
+            fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     ''')
 

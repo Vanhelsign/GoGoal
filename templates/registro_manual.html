@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go-Goal | Registro Manual</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- BOTÓN VOLVER MEJORADO -->
+        <div class="header-nav">
+            <a href="{{ url_for('escanear') }}" class="btn-back-styled">
+                <span class="arrow">←</span> Volver a Escanear
+            </a>
+        </div>
+
+        <!-- TÍTULO DINÁMICO CON EMOJI -->
+        <div class="title-section">
+            <h1 class="page-title">
+                <span id="category-emoji">📝</span> Registrar Gasto
+            </h1>
+            <p class="page-subtitle">Introduce los detalles de tu gasto manual.</p>
+        </div>
+
+        <form action="{{ url_for('guardar_gasto_manual') }}" method="POST" class="centered-form">
+            <div class="card">
+                <!-- CATEGORÍA PRIMERO -->
+                <label class="form-label">Categoría</label>
+                <div class="select-wrapper">
+                    <select name="categoria_gasto" id="categoria_selector" class="custom-select" onchange="updateEmoji()" required>
+                        <option value="" disabled selected>Selecciona una categoría</option>
+                        <option value="comida" data-emoji="🍔">🍔 Comida / Bebida</option>
+                        <option value="transporte" data-emoji="🚗">🚗 Transporte</option>
+                        <option value="belleza" data-emoji="💅">💅 Belleza / Cuidado</option>
+                        <option value="entretenimiento" data-emoji="🎬">🎬 Entretenimiento</option>
+                        <option value="otros" data-emoji="📦">📦 Otros</option>
+                    </select>
+                </div>
+
+                <label class="form-label mt-15">Nombre del Gasto</label>
+                <input type="text" name="nombre_gasto" placeholder="ej. Café Starbucks" required>
+
+                <label class="form-label mt-15">Monto</label>
+                <div class="input-with-icon">
+                    <span class="icon">$</span>
+                    <input type="number" name="monto_gasto" step="0.01" placeholder="0.00" required>
+                </div>
+
+                <label class="form-label mt-15">Descripción (Opcional)</label>
+                <textarea name="descripcion_gasto" class="custom-textarea" placeholder="¿Alguna nota extra?"></textarea>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn-plan">✅ Guardar Gasto</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- NAVBAR INFERIOR CORREGIDO -->
+    <nav class="bottom-nav">
+        <a href="{{ url_for('inicio') }}" class="nav-item">🏠<br>Inicio</a>
+        <a href="{{ url_for('escanear') }}" class="nav-item active">📷<br>Escanear</a>
+        <a href="{{ url_for('auditoria') }}" class="nav-item">📊<br>Auditoría</a>
+        <a href="{{ url_for('meta') }}" class="nav-item">⚙️<br>Meta</a>
+    </nav>
+
+    <script>
+        function updateEmoji() {
+            const select = document.getElementById('categoria_selector');
+            const emojiSpan = document.getElementById('category-emoji');
+            const selectedOption = select.options[select.selectedIndex];
+            const emoji = selectedOption.getAttribute('data-emoji');
+            
+            if (emoji) {
+                emojiSpan.textContent = emoji;
+            }
+        }
+    </script>
+</body>
+</html>

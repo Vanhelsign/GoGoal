@@ -19,69 +19,95 @@
         </header>
 
         <h1 class="page-title">Establecer Nueva Meta</h1>
-        <p class="page-subtitle">Tracemos tu próximo hito financiero...</p>
+        <p class="page-subtitle">Configura tu estrategia de ahorro personalizada.</p>
 
-        <!-- SECCIÓN: LA META -->
-        <div class="card">
-            <h3 class="card-title-icon">
-                <span>🚩</span> La Meta
-            </h3>
-            <hr class="divider">
+        <form action="{{ url_for('guardar_meta') }}" method="POST">
             
-            <label class="form-label">Nombre de la Meta</label>
-            <input type="text" placeholder="ej., MacBook Pro, Vacaciones">
-            
-            <label class="form-label mt-15">Monto Objetivo</label>
-            <div class="input-with-icon">
-                <span class="icon">$</span>
-                <input type="number" placeholder="0.00">
+            <!-- SECCIÓN 1: LA META -->
+            <div class="card">
+                <h3 class="card-title-icon"><span>🚩</span> La Meta</h3>
+                <hr class="divider">
+                
+                <label class="form-label">Nombre de la Meta</label>
+                <input type="text" name="nombre_meta" placeholder="ej., MacBook Pro" required>
+                
+                <label class="form-label mt-15">Monto Objetivo</label>
+                <div class="input-with-icon">
+                    <span class="icon">$</span>
+                    <input type="number" name="monto_objetivo" step="0.01" placeholder="0.00" required>
+                </div>
             </div>
-        </div>
 
-        <!-- SECCIÓN: FINANZAS BASE -->
-        <div class="card">
-            <h3 class="card-title-icon">
-                <span>🏛️</span> Finanzas Base
-            </h3>
-            <hr class="divider">
-            <p class="form-description">Esto nos ayuda a calcular un cronograma realista para tu meta.</p>
-            
-            <label class="form-label">Ingreso Semanal Promedio</label>
-            <div class="input-with-icon">
-                <span class="icon">💵</span>
-                <input type="number" placeholder="0.00">
+            <!-- SECCIÓN 2: ESTRATEGIA DE AHORRO (Nueva) -->
+            <div class="card">
+                <h3 class="card-title-icon"><span>📈</span> Estrategia de Ahorro</h3>
+                <hr class="divider">
+                
+                <label class="form-label">¿En cuánto tiempo la quieres lograr?</label>
+                <div class="row no-margin-bottom mt-10">
+                    <div class="col-input">
+                        <input type="number" name="plazo_anos" placeholder="Años" min="0">
+                    </div>
+                    <div class="col-input">
+                        <input type="number" name="plazo_meses" placeholder="Meses" min="0" max="11">
+                    </div>
+                </div>
+
+                <label class="form-label mt-15">Porcentaje de dedicación semanal</label>
+                <p class="text-dim-small" style="margin-bottom: 10px;">De tu ingreso disponible (máx. 50%)</p>
+                
+                <!-- Opciones rápidas de porcentaje -->
+                <div class="percentage-options">
+                    <button type="button" class="percent-chip" onclick="setPercent(10)">10%</button>
+                    <button type="button" class="percent-chip" onclick="setPercent(25)">25%</button>
+                    <button type="button" class="percent-chip" onclick="setPercent(40)">40%</button>
+                </div>
+
+                <div class="input-with-icon mt-10">
+                    <span class="icon">%</span>
+                    <input type="number" id="custom_percent" name="porcentaje_dedicacion" 
+                           placeholder="Otro (ej. 15)" min="1" max="50" required>
+                </div>
             </div>
-            
-            <label class="form-label mt-15">Gastos Fijos Semanales</label>
-            <div class="input-with-icon">
-                <span class="icon">🧾</span>
-                <input type="number" placeholder="0.00">
+
+            <!-- SECCIÓN 3: FINANZAS BASE -->
+            <div class="card">
+                <h3 class="card-title-icon"><span>🏛️</span> Finanzas Base</h3>
+                <hr class="divider">
+                
+                <label class="form-label">Ingreso Semanal Promedio</label>
+                <div class="input-with-icon">
+                    <span class="icon">💵</span>
+                    <input type="number" name="ingreso_semanal" step="0.01" placeholder="0.00" required>
+                </div>
+                
+                <label class="form-label mt-15">Gastos Fijos Semanales</label>
+                <div class="input-with-icon">
+                    <span class="icon">🧾</span>
+                    <input type="number" name="gastos_fijos" step="0.01" placeholder="0.00" required>
+                </div>
             </div>
-        </div>
 
-        <!-- ESTIMACIÓN INTELIGENTE -->
-        <div class="info-badge">
-            <span class="lightbulb">💡</span>
-            <div class="info-badge-content">
-                <p class="info-badge-title">Estimación Inteligente</p>
-                <p class="info-badge-text">Una vez que ingreses tus datos, estimaremos tu fecha de finalización basándonos en una tasa de ahorro sugerida del 20% de tus ingresos disponibles.</p>
+            <div class="btn-group">
+                <a href="{{ url_for('inicio') }}" class="btn-cancel">Cancelar</a>
+                <button type="submit" class="btn-plan">🚀 Empezar a Planificar</button>
             </div>
-        </div>
+        </form>
 
-        <!-- BOTONES -->
-        <div class="btn-group">
-            <button class="btn-cancel">Cancelar</button>
-            <button class="btn-plan">🚀 Empezar a Planificar</button>
-        </div>
+    </div>
 
-    </div> <!-- FIN CONTAINER -->
-
-    <!-- NAVBAR INFERIOR -->
     <nav class="bottom-nav">
         <a href="{{ url_for('inicio') }}" class="nav-item">🏠<br>Inicio</a>
         <a href="{{ url_for('escanear') }}" class="nav-item">📷<br>Escanear</a>
         <a href="{{ url_for('auditoria') }}" class="nav-item">📊<br>Auditoría</a>
         <a href="{{ url_for('meta') }}" class="nav-item active">⚙️<br>Config</a>
     </nav>
+
+    <!-- Script sencillo para los chips de porcentaje -->
+    <script>
+        function setPercent(value) {
+            document.getElementById('custom_percent').value = value;
+        }
+    </script>
 </body>
 </html>

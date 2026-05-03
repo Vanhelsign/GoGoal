@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="container">
-        <!-- HEADER -->
+        <!-- HEADER (Siempre visible) -->
         <header class="app-header">
             <div class="logo-section">
                 <span>🟢</span> Go-Goal
@@ -18,102 +18,107 @@
             </div>
         </header>
 
-        <!-- TARJETA META PRINCIPAL -->
-        <div class="card">
-            <div class="goal-header">
-                <span class="label-caps">PRIMARY GOAL</span>
-                <div class="goal-status">● En marcha</div>
-            </div>
-            
-            <h1 class="main-goal-title">Auto Nuevo</h1>
-            
-            <div class="goal-info">
-                <span class="current-amount">$15,750</span>
-                <span class="total-amount">of $35,000</span>
-            </div>
-            
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" style="width: 45%;"></div>
-            </div>
-            
-            <div class="progress-text">
-                <span>45% Completed</span>
-                <span class="text-primary-color">Est. June 2025</span>
-            </div>
-        </div>
-
-        <!-- SALUD FINANCIERA -->
-        <div class="section-title-group">
-            <h3>📉 Salud Financiera</h3>
-        </div>
-        
-        <div class="card">
-            <div class="row no-margin-bottom">
-                <div class="col">
-                    <p class="small-label">Ahorro Mensual</p>
-                    <p class="value-highlight positive">+$1,250</p>
-                    <p class="micro-text">↑ 12% vs last mo</p>
+        {% if meta %}
+            <!-- ESTA PARTE SOLO SE MUESTRA SI HAY UNA META -->
+            <div class="card">
+                <div class="goal-header">
+                    <span class="label-caps">PRIMARY GOAL</span>
+                    <div class="goal-status">● En marcha</div>
                 </div>
-                <div class="col">
-                    <p class="small-label">Gastos Libres</p>
-                    <p class="value-highlight">-$450</p>
-                    <p class="micro-text">Bajo presupuesto</p>
+                
+                <h1 class="main-goal-title">{{ meta['nombre'] }}</h1>
+                
+                <div class="goal-info">
+                    <span class="current-amount">${{ "{:,.2f}".format(meta['monto_actual']) }}</span>
+                    <span class="total-amount">of ${{ "{:,.2f}".format(meta['monto_objetivo']) }}</span>
+                </div>
+                
+                <div class="progress-bar-bg">
+                    {% set porcentaje = (meta['monto_actual'] / meta['monto_objetivo'] * 100) if meta['monto_objetivo'] > 0 else 0 %}
+                    <div class="progress-bar-fill" style="width: {{ porcentaje }}%;"></div>
+                </div>
+                
+                <div class="progress-text">
+                    <span>{{ porcentaje | round(1) }}% Completed</span>
+                    <span class="text-primary-color">Analizando datos...</span>
                 </div>
             </div>
-        </div>
 
-        <!-- ACTIVIDAD RECIENTE -->
-        <div class="section-title-group space-between">
-            <h3>📋 Actividad Reciente</h3>
-            <a href="#" class="link-action">Ver todo</a>
-        </div>
-
-        <div class="card">
-            <!-- Item 1 -->
-            <div class="activity-item">
-                <div class="activity-content">
-                    <div class="activity-icon">☕</div>
-                    <div class="activity-texts">
-                        <p class="activity-name">Cafetería</p>
-                        <p class="activity-meta">Today, 8:45 AM</p>
+            <!-- SALUD FINANCIERA -->
+            <div class="section-title-group">
+                <h3>📉 Salud Financiera</h3>
+            </div>
+            
+            <div class="card">
+                <div class="row no-margin-bottom">
+                    <div class="col">
+                        <p class="small-label">Ahorro Mensual</p>
+                        <p class="value-highlight positive">+$1,250</p>
+                        <p class="micro-text">↑ 12% vs last mo</p>
+                    </div>
+                    <div class="col">
+                        <p class="small-label">Gastos Libres</p>
+                        <p class="value-highlight">-$450</p>
+                        <p class="micro-text">Bajo presupuesto</p>
                     </div>
                 </div>
-                <span class="amount-negative">-$4.50</span>
             </div>
 
-            <!-- Item 2 -->
-            <div class="activity-item">
-                <div class="activity-content">
-                    <div class="activity-icon">🛒</div>
-                    <div class="activity-texts">
-                        <p class="activity-name">Supermercado</p>
-                        <p class="activity-meta">Yesterday</p>
-                    </div>
-                </div>
-                <span class="amount-negative">-$85.20</span>
+            <!-- ACTIVIDAD RECIENTE (Añadido con lógica dinámica) -->
+            <div class="section-title-group space-between">
+                <h3>📋 Actividad Reciente</h3>
+                <a href="{{ url_for('auditoria') }}" class="link-action">Ver todo</a>
             </div>
 
-            <!-- Item 3 -->
-            <div class="activity-item">
-                <div class="activity-content">
-                    <div class="activity-icon bg-primary-icon">🏦</div>
-                    <div class="activity-texts">
-                        <p class="activity-name">Transferencia Automática</p>
-                        <p class="activity-meta">Oct 15</p>
+            <div class="card">
+                {% if recientes %}
+                    {% for gasto in recientes %}
+                    <div class="activity-item">
+                        <div class="activity-content">
+                            <div class="activity-icon">
+                                {% if gasto['categoria'] == 'comida' %}🍔
+                                {% elif gasto['categoria'] == 'transporte' %}🚗
+                                {% elif gasto['categoria'] == 'belleza' %}💅
+                                {% elif gasto['categoria'] == 'entretenimiento' %}🎬
+                                {% else %}📦{% endif %}
+                            </div>
+                            <div class="activity-texts">
+                                <p class="activity-name">{{ gasto['nombre'] }}</p>
+                                <p class="activity-meta">{{ gasto['fecha'][:10] }}</p>
+                            </div>
+                        </div>
+                        <span class="amount-negative">-${{ "{:,.2f}".format(gasto['monto']) }}</span>
                     </div>
-                </div>
-                <span class="amount-positive">+$500.00</span>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-activity">
+                        <p class="micro-text">No has registrado gastos aún.</p>
+                    </div>
+                {% endif %}
             </div>
-        </div>
+
+        {% else %}
+            <!-- ESTA PARTE SE MUESTRA CUANDO NO HAY METAS -->
+            <div class="empty-state-container">
+                <div class="empty-icon">🎯</div>
+                <h2 class="empty-title">No hay metas activas</h2>
+                <p class="empty-description">
+                    No podemos mostrar el dashboard porque aún no has configurado un objetivo financiero.
+                </p>
+                <a href="{{ url_for('meta') }}" class="btn-primary-center">
+                    Crear mi primera meta
+                </a>
+            </div>
+        {% endif %}
 
     </div> <!-- FIN CONTAINER -->
 
     <!-- NAVBAR INFERIOR -->
     <nav class="bottom-nav">
-        <a href="/inicio" class="nav-item active">🏠<br>Inicio</a>
-        <a href="/escanear" class="nav-item">📷<br>Escanear</a>
-        <a href="/auditoria" class="nav-item">📊<br>Auditoría</a>
-        <a href="/meta" class="nav-item">⚙️<br>Meta</a>
+        <a href="{{ url_for('inicio') }}" class="nav-item active">🏠<br>Inicio</a>
+        <a href="{{ url_for('escanear') }}" class="nav-item">📷<br>Escanear</a>
+        <a href="{{ url_for('auditoria') }}" class="nav-item">📊<br>Auditoría</a>
+        <a href="{{ url_for('meta') }}" class="nav-item">⚙️<br>Meta</a>
     </nav>
 </body>
 </html>
