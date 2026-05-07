@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Go-Goal | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-section">
+                <span>🟢</span> Go-Goal
+            </div>
+            <div class="user-section">
+                <a href="{{ url_for('auth.logout') }}" class="logout-link" title="Cerrar sesión">
+                    <span class="user-avatar">👤</span>
+                    <span class="user-name">{{ current_user.username }}</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash-message flash-{{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% if goal %}
+        <!-- TARJETA META PRINCIPAL -->
+        <div class="card">
+            <div class="goal-header">
+                <span style="color:var(--text-dim); font-size:11px; font-weight:bold; letter-spacing:1px;">PRIMARY
+                    GOAL</span>
+                <div class="goal-status {% if goal.status == 'completed' %}completed{% endif %}">
+                    ● {% if goal.status == 'active' %}En marcha{% elif goal.status == 'completed' %}Completada 🎉{% else
+                    %}Pausada{% endif %}
+                </div>
+            </div>
+
+            <h1 style="margin: 10px 0 20px 0; font-size: 28px;">{{ goal.name }}</h1>
+
+            <div class="goal-info">
+                <span class="current-amount">{{ goal.current_amount|currency }}</span>
+                <span class="total-amount">de {{ goal.target_amount|currency }}</span>
+            </div>
+
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" {{ 'style="width: ' ~ goal.progress_pct ~ '%;"' | safe }}></div>
+            </div>
+
+            <div class="progress-text">
+                <span>{{ goal.progress_pct }}% Completado</span>
+                <span style="color:var(--primary);">Est. {{ goal.estimated_date or 'Calculando...' }}</span>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- ESTADO VACÍO: SIN META -->
+        <div class="card empty-state">
+            <div class="empty-icon">🎯</div>
+            <h2>¡Establece tu primera meta!</h2>
+            <p>Define un objetivo de ahorro y empieza a rastrear tu progreso.</p>
+            <a href="{{ url_for('meta') }}" class="btn-plan"
+                style="display: inline-block; text-decoration: none; text-align: center; margin-top: 10px; padding: 12px 30px;">
+                🚀 Crear Meta
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- SALUD FINANCIERA -->
+        <h3 style="margin-left: 10px; display:flex; align-items:center; gap:10px;">📉 Salud Financiera</h3>
+        <div class="card">
+            <div class="row" style="margin-bottom:0;">
+                <div class="col">
+                    <p style="font-size: 11px; color: var(--text-dim); margin:0;">Ahorro Mensual</p>
+                    <p class="{% if monthly_savings >= 0 %}amount-positive{% else %}amount-negative{% endif %}"
+                        style="font-size:18px; margin: 5px 0;">
+                        {% if monthly_savings >= 0 %}+{% endif %}{{ monthly_savings|currency }}
+                    </p>
+                    <p style="font-size: 10px; color:var(--text-dim); margin:0;">
+                        {% if savings_change > 0 %}↑ {{ savings_change }}% vs mes pasado
+                        {% elif savings_change < 0 %}↓ {{ savings_change|abs }}% vs mes pasado {% else %}— Sin datos
+                            previos{% endif %} </p>
+                </div>
+                <div class="col">
+                    <p style="font-size: 11px; color: var(--text-dim); margin:0;">Gastos del Mes</p>
+                    <p style="color: white; font-weight: bold; font-size:18px; margin: 5px 0;">
+                        -{{ monthly_expenses|currency }}
+                    </p>
+                    <p style="font-size: 10px; color:var(--text-dim); margin:0;">
+                        {% if monthly_expenses == 0 %}Sin gastos aún{% else %}Total acumulado{% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTIVIDAD RECIENTE -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0; display:flex; align-items:center; gap:10px;">📋 Actividad Reciente</h3>
+            {% if transactions|length > 5 %}
+            <a href="#" style="font-size:12px; color:var(--primary); text-decoration:none;">Ver todo</a>
+            {% endif %}
+        </div>
+
+        {% if transactions %}
+        <div class="card">
+            {% for t in transactions[:5] %}
+            <div class="activity-item">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="activity-icon {% if t.transaction_type == 'income' %}income-icon{% endif %}">{{ t.emoji
+                        }}</div>
+                    <div>
+                        <p style="margin:0; font-weight:500;">{{ t.description }}</p>
+                        <p style="margin:0; font-size:11px; color:var(--text-dim);">{{ t.created_at|timeago }}</p>
+                    </div>
+                </div>
+                <span
+                    class="{% if t.transaction_type == 'income' %}amount-positive{% else %}amount-negative{% endif %}">
+                    {% if t.transaction_type == 'income' %}+{% else %}-{% endif %}{{ t.amount|currency }}
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card empty-state-small">
+            <p>📭 Aún no hay transacciones. <a href="{{ url_for('escanear') }}" style="color: var(--primary);">Registra
+                    tu primer gasto</a></p>
+        </div>
+        {% endif %}
+
+    </div> <!-- FIN CONTAINER -->
+
+    <!-- NAVBAR INFERIOR -->
+    <nav class="bottom-nav">
+        <a href="/inicio" class="nav-item active">🏠<br>Inicio</a>
+        <a href="/escanear" class="nav-item">📷<br>Registrar</a>
+        <a href="/auditoria" class="nav-item">📊<br>Auditoría</a>
+        <a href="/meta" class="nav-item">⚙️<br>Meta</a>
+    </nav>
+</body>
+
+</html>

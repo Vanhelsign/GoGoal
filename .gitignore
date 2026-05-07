@@ -1,0 +1,19 @@
+# Entorno virtual (no queremos subir miles de archivos de librerías)
+venv/
+ven/
+env/
+
+# Variables de entorno (SECRETOS Y API KEYS)
+.env
+
+# Archivos de caché de Python
+__pycache__/
+*.pyc
+
+# Base de datos local (SQLite)
+*.db
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+.venv/
