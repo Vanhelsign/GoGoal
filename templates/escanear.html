@@ -2,51 +2,94 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Go-Goal | Escanear</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Go-Goal | Registro Manual</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body class="no-padding"> 
+<body style="background-color: #121212; color: white; font-family: sans-serif; margin: 0;">
+    
+    <div style="padding: 20px; padding-bottom: 100px;">
+        <h2 style="text-align: center; margin-bottom: 20px; color: var(--primary, #4CAF50);">Registro Manual</h2>
+        
+        <form action="/escanear" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+            
+            <label for="transaction_type" style="font-weight: bold;">Tipo de Movimiento:</label>
+            <select id="transaction_type" name="transaction_type" style="padding: 12px; border-radius: 8px; border: none; background-color: #2c2c2c; color: white; font-size: 16px;">
+                <option value="expense">Gasto</option>
+                <option value="income">Ingreso</option>
+            </select>
 
-    <div class="camera-container">
-        <!-- Fondo de cámara (Simulación) -->
-        <div class="camera-preview-bg"></div>
+            <label for="description" style="font-weight: bold;">Concepto:</label>
+            <input type="text" id="description" name="description" placeholder="Ej. OXXO, Nómina..." required 
+                   style="padding: 12px; border-radius: 8px; border: none; background-color: #2c2c2c; color: white; font-size: 16px;">
 
-        <!-- BOTÓN DE REGISTRO MANUAL (Nuevo) -->
-        <div class="top-scanner-actions">
-            <a href="{{ url_for('registro_manual') }}" class="btn-manual-entry">
-                📝 Registro Manual
-            </a>
-        </div>
+            <label for="amount" style="font-weight: bold;">Monto:</label>
+            <input type="number" id="amount" name="amount" step="0.01" placeholder="0.00" required 
+                   style="padding: 12px; border-radius: 8px; border: none; background-color: #2c2c2c; color: white; font-size: 16px;">
 
-        <!-- El Visor -->
-        <div class="scanner-viewport">
-            <div class="scanner-corner top-left"></div>
-            <div class="scanner-corner top-right"></div>
-            <div class="scanner-corner bottom-left"></div>
-            <div class="scanner-corner bottom-right"></div>
-        </div>
+            <label for="category" style="font-weight: bold;">Categoría:</label>
+            <select id="category" name="category" required 
+                    style="padding: 12px; border-radius: 8px; border: none; background-color: #2c2c2c; color: white; font-size: 16px;">
+                <option value="" disabled selected>Selecciona una categoría...</option>
+                <option value="Cafetería">Cafetería</option>
+                <option value="Comida">Comida</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Supermercado">Supermercado</option>
+                <option value="Suscripciones">Suscripciones</option>
+                <option value="Ropa">Ropa</option>
+                <option value="Salud">Salud</option>
+                <option value="Entretenimiento">Entretenimiento</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Otros">Otros</option>
+            </select>
 
-        <!-- Instrucciones -->
-        <div class="scan-instructions">
-            <h4>Centra el ticket para escanear</h4>
-            <p>Asegúrate de que el ticket esté bien iluminado y sea claramente visible para la IA.</p>
-        </div>
-
-        <!-- Controles de captura -->
-        <div class="capture-controls">
-            <button class="icon-button">⚡</button>
-            <button class="shutter-button"></button>
-            <button class="icon-button">🖼️</button>
-        </div>
+            <button type="submit" style="background-color: var(--primary, #4CAF50); color: black; padding: 15px; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; margin-top: 15px; cursor: pointer;">
+                💾 Guardar Registro
+            </button>
+        </form>
     </div>
 
-    <!-- Navegación Inferior (Corregida con url_for) -->
-    <nav class="bottom-nav nav-glass">
+    <nav class="bottom-nav">
         <a href="{{ url_for('inicio') }}" class="nav-item">🏠<br>Inicio</a>
-        <a href="{{ url_for('escanear') }}" class="nav-item active">📷<br>Escanear</a>
+        <a href="{{ url_for('escanear_camara') }}" class="nav-item active">📷<br>Registrar</a>
         <a href="{{ url_for('auditoria') }}" class="nav-item">📊<br>Auditoría</a>
         <a href="{{ url_for('meta') }}" class="nav-item">⚙️<br>Meta</a>
     </nav>
+
+    <script>
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+
+            // Los datos de la URL siguen viniendo en español desde Gemini
+            const monto = urlParams.get('monto');
+            const concepto = urlParams.get('concepto');
+            const categoria = urlParams.get('categoria');
+            const tipo = urlParams.get('tipo');
+
+            // Los metemos en las cajas que ahora tienen ID en inglés
+            if (monto) {
+                const inputMonto = document.getElementById('amount');
+                if (inputMonto) inputMonto.value = monto;
+            }
+
+            if (concepto) {
+                const inputConcepto = document.getElementById('description');
+                if (inputConcepto) inputConcepto.value = concepto;
+            }
+
+            if (categoria) {
+                const selectCategoria = document.getElementById('category');
+                if (selectCategoria) selectCategoria.value = categoria;
+            }
+
+            if (tipo) {
+                const selectTipo = document.getElementById('transaction_type');
+                // Traducimos el tipo para que coincida con los 'value' en inglés de tu Python
+                if (selectTipo) {
+                    selectTipo.value = (tipo === 'ingreso') ? 'income' : 'expense';
+                }
+            }
+        });
+    </script>
 </body>
 </html>

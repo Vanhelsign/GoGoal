@@ -1,4 +1,4 @@
-# Entorno virtual (no queremos subir miles de archivos de librerías)
+# Entorno virtual
 venv/
 ven/
 env/
@@ -10,9 +10,10 @@ env/
 __pycache__/
 *.pyc
 
-# Base de datos local (SQLite)
+# Base de datos local 
 *.db
 
 # Archivos del sistema operativo
 .DS_Store
 Thumbs.db
+.venv/

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Go-Goal | Auditoría</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
@@ -18,91 +18,108 @@
             </div>
         </header>
 
-        <h1 class="page-title">Análisis de Auditoría</h1>
-        <p class="page-subtitle">Revisión del impacto de tus gastos hormiga.</p>
+        <h1 style="font-size: 28px; margin-bottom: 5px;">Análisis de Auditoría</h1>
+        <p style="color: var(--text-dim); margin-bottom: 25px;">Revisión del impacto de tus gastos hormiga.</p>
 
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash-message flash-{{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% if audit_data %}
         <!-- TARJETA DE RETRASO -->
         <div class="card">
-            <div class="card-header-flex">
-                <h3 class="card-title-simple">Retraso de la Meta</h3>
-                <span class="status-icon-warning">⚠️</span>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0; font-size: 18px;">Retraso de la Meta</h3>
+                <span style="color: var(--danger); font-size: 20px;">⚠️</span>
             </div>
 
             <div class="delay-chart-container">
-                <div class="circular-progress">
+                <div class="circular-progress" style="background: conic-gradient(var(--danger) {{ delay_pct }}%, #2c2c2c 0deg);">
                     <div class="inner-content">
-                        <h2>+12</h2>
+                        <h2>+{{ total_delay_days }}</h2>
                         <span>DÍAS</span>
                     </div>
                 </div>
             </div>
 
-            <p class="delay-description">
-                Los gastos pequeños están retrasando tu meta de <strong>'Viaje a Japón'</strong> casi dos semanas.
+            {% if goal %}
+            <p style="text-align: center; font-size: 13px; color: var(--text-dim); line-height: 1.5; padding: 0 10px;">
+                {% if total_delay_days > 0 %}
+                Los gastos pequeños están retrasando tu meta de <strong>'{{ goal.name }}'</strong>
+                {% if total_delay_days > 14 %}casi {{ (total_delay_days / 7)|round|int }} semanas.
+                {% elif total_delay_days > 7 %}más de una semana.
+                {% else %}{{ total_delay_days }} días.
+                {% endif %}
+                {% else %}
+                ¡Excelente! No se detectan retrasos significativos en tu meta.
+                {% endif %}
             </p>
+            {% else %}
+            <p style="text-align: center; font-size: 13px; color: var(--text-dim); line-height: 1.5;">
+                Establece una meta para calcular el impacto de tus gastos.
+            </p>
+            {% endif %}
         </div>
 
         <!-- LISTA DE GASTOS DETECTADOS -->
-        <div class="section-header-row">
-            <h3 class="card-title-simple">Gastos Hormiga Detectados</h3>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h3 style="margin: 0; font-size: 18px;">Gastos Detectados</h3>
             <span class="badge-month">Este Mes</span>
         </div>
 
         <div class="card">
-            <!-- Starbucks -->
+            {% for cat in audit_data %}
             <div class="hormiga-item">
                 <div class="hormiga-info">
-                    <div class="hormiga-icon">☕</div>
+                    <div class="hormiga-icon">{{ cat.emoji }}</div>
                     <div class="hormiga-details">
-                        <p class="text-bold">Starbucks Coffee</p>
-                        <p class="text-dim-small">14 transacciones</p>
+                        <p style="font-weight: bold;">{{ cat.label }}</p>
+                        <p style="font-size: 12px; color: var(--text-dim);">{{ cat.count }} transacción{% if cat.count != 1 %}es{% endif %}</p>
                     </div>
                 </div>
                 <div class="hormiga-stats">
-                    <div class="amount">-$75.00</div>
-                    <div class="impact">+3 días a la meta</div>
+                    <div class="amount">-{{ cat.total|currency }}</div>
+                    {% if cat.delay_days > 0 %}
+                    <div class="impact">+{{ cat.delay_days }} día{% if cat.delay_days != 1 %}s{% endif %} a la meta</div>
+                    {% endif %}
                 </div>
             </div>
-
-            <!-- Transporte -->
-            <div class="hormiga-item">
-                <div class="hormiga-info">
-                    <div class="hormiga-icon">🚗</div>
-                    <div class="hormiga-details">
-                        <p class="text-bold">Transporte (Viajes cortos)</p>
-                        <p class="text-dim-small">8 transacciones</p>
-                    </div>
-                </div>
-                <div class="hormiga-stats">
-                    <div class="amount">-$92.50</div>
-                    <div class="impact">+5 días a la meta</div>
-                </div>
-            </div>
-
-            <!-- Streaming -->
-            <div class="hormiga-item">
-                <div class="hormiga-info">
-                    <div class="hormiga-icon">📺</div>
-                    <div class="hormiga-details">
-                        <p class="text-bold">Streaming sin usar</p>
-                        <p class="text-dim-small">2 servicios</p>
-                    </div>
-                </div>
-                <div class="hormiga-stats">
-                    <div class="amount">-$24.98</div>
-                    <div class="impact">+4 días a la meta</div>
-                </div>
-            </div>
+            {% endfor %}
         </div>
+
+        <!-- TOTAL DEL MES -->
+        <div class="card" style="text-align: center;">
+            <p style="color: var(--text-dim); font-size: 12px; margin: 0 0 5px 0;">Total de gastos este mes</p>
+            <h2 style="color: var(--danger); margin: 0;">-{{ total_monthly_expenses|currency }}</h2>
+        </div>
+
+        {% else %}
+        <!-- ESTADO VACÍO -->
+        <div class="card empty-state">
+            <div class="empty-icon">📊</div>
+            <h2>Sin datos de auditoría</h2>
+            <p>Registra algunos gastos para ver el análisis de tus gastos hormiga y su impacto en tu meta.</p>
+            <a href="{{ url_for('escanear') }}" class="btn-plan" style="display: inline-block; text-decoration: none; text-align: center; margin-top: 10px; padding: 12px 30px;">
+                📝 Registrar Gasto
+            </a>
+        </div>
+        {% endif %}
 
     </div> <!-- FIN CONTAINER -->
 
     <!-- NAVBAR INFERIOR -->
     <nav class="bottom-nav">
-        <a href="{{ url_for('inicio') }}" class="nav-item">🏠<br>Inicio</a>
-        <a href="{{ url_for('escanear') }}" class="nav-item">📷<br>Escanear</a>
-        <a href="{{ url_for('auditoria') }}" class="nav-item active">📊<br>Auditoría</a>
-        <a href="{{ url_for('meta') }}" class="nav-item">⚙️<br>Meta</a>
+        <a href="/inicio" class="nav-item">🏠<br>Inicio</a>
+        <a href="/escanear_camara" class="nav-item">📷<br>Registrar</a>
+        <a href="/auditoria" class="nav-item active">📊<br>Auditoría</a>
+        <a href="/meta" class="nav-item">⚙️<br>Meta</a>
     </nav>
 </body>
 </html>

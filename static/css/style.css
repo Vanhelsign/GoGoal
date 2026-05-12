@@ -1,3 +1,4 @@
+/* static/css/style.css */
 :root {
     --bg-color: #121212;
     --card-bg: #1e1e1e;
@@ -6,6 +7,7 @@
     --primary: #00e676; /* Verde neón de la imagen */
     --accent: #1a73e8;
     --danger: #ff5252;
+    --warning: #ffab40;
     --input-bg: #2c2c2c;
     --border-color: #333;
 }
@@ -26,7 +28,7 @@ body {
     padding: 15px;
 }
 
-/* Tarjetas y Contenedores */
+/* ==================== Tarjetas y Contenedores ==================== */
 .card {
     background: var(--card-bg);
     border-radius: 20px;
@@ -35,7 +37,7 @@ body {
     border: 1px solid #252525;
 }
 
-/* Header */
+/* ==================== Header ==================== */
 .app-header {
     display: flex;
     justify-content: space-between;
@@ -52,7 +54,29 @@ body {
     font-size: 18px;
 }
 
-/* Meta Card */
+.user-section .logout-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: normal;
+    transition: color 0.2s;
+}
+
+.user-section .logout-link:hover {
+    color: var(--primary);
+}
+
+.user-name {
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==================== Meta Card ==================== */
 .goal-header {
     display: flex;
     justify-content: space-between;
@@ -66,6 +90,11 @@ body {
     border-radius: 20px;
     font-size: 11px;
     font-weight: bold;
+}
+
+.goal-status.completed {
+    background: rgba(255, 171, 64, 0.15);
+    color: var(--warning);
 }
 
 .goal-info {
@@ -86,7 +115,7 @@ body {
     font-size: 14px;
 }
 
-/* Barras de Progreso */
+/* ==================== Barras de Progreso ==================== */
 .progress-bar-bg {
     background: #333;
     height: 8px;
@@ -99,6 +128,7 @@ body {
     height: 100%;
     border-radius: 5px;
     box-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+    transition: width 0.6s ease;
 }
 
 .progress-text {
@@ -108,7 +138,7 @@ body {
     color: var(--text-dim);
 }
 
-/* Salud Financiera y Actividad Reciente */
+/* ==================== Salud Financiera y Actividad Reciente ==================== */
 .row {
     display: flex;
     gap: 15px;
@@ -147,10 +177,14 @@ body {
     flex-shrink: 0;
 }
 
+.activity-icon.income-icon {
+    background: rgba(0, 230, 118, 0.15);
+}
+
 .amount-positive { color: var(--primary); font-weight: bold; }
 .amount-negative { color: var(--danger); font-weight: bold; }
 
-/*------------------ Navbar Inferior -------------------- */
+/* ==================== Navbar Inferior ==================== */
 .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -169,111 +203,219 @@ body {
     color: var(--text-dim);
     text-decoration: none;
     font-size: 11px;
+    transition: color 0.2s;
 }
 
 .nav-item.active {
     color: var(--primary);
-    font-weight: bold;
 }
 
-/* ------------ Estilos para la Interfaz de Escaneo -------------- */
-
-.camera-container {
-    position: relative;
-    height: 100vh;
-    width: 100%;
-    max-width: 480px;
-    background: #000; /* Fondo negro mientras carga la cámara */
-    overflow: hidden;
+/* ==================== Flash Messages ==================== */
+.flash-message {
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    font-weight: 500;
+    animation: flashIn 0.4s ease;
 }
 
-/* El visor con las esquinas redondeadas */
-.scanner-viewport {
-    position: absolute;
-    top: 40%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 85%;
-    height: 55%;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-radius: 25px;
-    box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.6); /* Oscurece el resto de la pantalla */
-    z-index: 10;
+@keyframes flashIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-/* Esquinas brillantes del escáner */
-.scanner-corner {
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    border: 4px solid var(--primary);
-    z-index: 11;
+.flash-success {
+    background: rgba(0, 230, 118, 0.12);
+    border: 1px solid rgba(0, 230, 118, 0.3);
+    color: var(--primary);
 }
-.top-left { top: -2px; left: -2px; border-right: 0; border-bottom: 0; border-top-left-radius: 20px; }
-.top-right { top: -2px; right: -2px; border-left: 0; border-bottom: 0; border-top-right-radius: 20px; }
-.bottom-left { bottom: -2px; left: -2px; border-right: 0; border-top: 0; border-bottom-left-radius: 20px; }
-.bottom-right { bottom: -2px; right: -2px; border-left: 0; border-top: 0; border-bottom-right-radius: 20px; }
 
-/* Contenedor de texto con gradiente para legibilidad */
-.scan-instructions {
-    position: absolute;
-    bottom: 190px;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0 40px;
+.flash-error {
+    background: rgba(255, 82, 82, 0.12);
+    border: 1px solid rgba(255, 82, 82, 0.3);
+    color: var(--danger);
+}
+
+/* ==================== Empty States ==================== */
+.empty-state {
     text-align: center;
-    z-index: 20;
+    padding: 40px 20px;
 }
 
-.scan-instructions h4 {
-    margin: 0 0 10px 10px;
-    color: white;
-    font-size: 18px;
+.empty-state .empty-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
 }
 
-.scan-instructions p {
-    margin: 10px auto 0;
+.empty-state h2 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+}
+
+.empty-state p {
     color: var(--text-dim);
     font-size: 14px;
-    line-height: 1.4;
-    max-width: 300px; /* Para que el texto no se extienda demasiado y sea legible */
+    line-height: 1.5;
+    margin: 0;
 }
 
-.capture-controls {
-    position: absolute;
-    bottom: 90px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
+.empty-state-small {
+    text-align: center;
+    padding: 20px;
+}
+
+.empty-state-small p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-dim);
+}
+
+/* ==================== Autenticación (Login / Register) ==================== */
+.auth-body {
+    padding-bottom: 0;
+    min-height: 100vh;
     align-items: center;
-    gap: 30px;
-    z-index: 30;
 }
 
-.shutter-button {
-    width: 70px;
-    height: 70px;
-    background: white;
-    border-radius: 50%;
-    border: 4px solid rgba(255,255,255,0.3);
-    outline: 2px solid white; /* Doble aro como cámara real */
-    outline-offset: 2px;
+.auth-logo {
+    text-align: center;
+    margin: 40px 0 30px 0;
+}
+
+.auth-logo .auth-logo-icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.auth-logo h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.auth-logo p {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin: 5px 0 0 0;
+}
+
+.auth-tabs {
+    display: flex;
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 20px;
+    border: 1px solid #252525;
+}
+
+.auth-tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    color: var(--text-dim);
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.auth-tab.active {
+    background: var(--primary);
+    color: #121212;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* ==================== Escanear / Registro de Gastos ==================== */
+.type-toggle {
+    display: flex;
+    gap: 10px;
+}
+
+.type-option {
+    flex: 1;
     cursor: pointer;
 }
 
-.icon-button {
-    background: rgba(255,255,255,0.1);
-    border: none;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
+.type-option input[type="radio"] {
+    display: none;
+}
+
+.type-label {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    border: 2px solid #333;
+    background: transparent;
+    color: var(--text-dim);
+    transition: all 0.3s ease;
+}
+
+.type-option input[type="radio"]:checked + .expense-label {
+    border-color: var(--danger);
+    background: rgba(255, 82, 82, 0.1);
+    color: var(--danger);
+}
+
+.type-option input[type="radio"]:checked + .income-label {
+    border-color: var(--primary);
+    background: rgba(0, 230, 118, 0.1);
+    color: var(--primary);
+}
+
+.custom-select {
+    width: 100%;
+    background-color: #2c2c2c;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 12px 15px;
     color: white;
-    font-size: 20px;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-top: 8px;
     cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239aa0a6' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    transition: border-color 0.3s ease;
 }
 
+.custom-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: #333;
+}
 
-/* ------------ Estilos para Análisis de Auditoría ------------- */
+.custom-select option {
+    background: #2c2c2c;
+    color: white;
+    padding: 10px;
+}
+
+/* ==================== Auditoría ==================== */
 
 /* Círculo de Retraso */
 .delay-chart-container {
@@ -287,7 +429,7 @@ body {
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    /* Simulamos el círculo de la imagen con un conic-gradient */
+    /* conic-gradient se aplica inline desde el template */
     background: conic-gradient(var(--danger) 70%, #2c2c2c 0deg);
     display: flex;
     align-items: center;
@@ -351,6 +493,7 @@ body {
     align-items: center;
     justify-content: center;
     font-size: 20px;
+    flex-shrink: 0;
 }
 
 .hormiga-details p {
@@ -383,7 +526,7 @@ body {
 }
 
 
-/* --- Estilos para Establecer Meta --- */
+/* ==================== Meta / Config ==================== */
 
 .input-with-icon {
     position: relative;
@@ -440,6 +583,12 @@ body {
     border-radius: 12px;
     font-weight: bold;
     cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+    border-color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.05);
 }
 
 .btn-plan {
@@ -451,10 +600,16 @@ body {
     border-radius: 12px;
     font-weight: bold;
     cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-plan:hover {
+    background: #00ff84;
+    box-shadow: 0 0 20px rgba(0, 230, 118, 0.3);
 }
 
 
-/* --- Estilos para los inputs --- */
+/* ==================== Inputs Globales ==================== */
 
 input {
     width: 100%;
@@ -480,445 +635,143 @@ input:focus {
     padding-left: 45px; 
 }
 
-/* --- Nuevas clases para Dashboard (Legibilidad) --- */
-
-.label-caps {
-    color: var(--text-dim);
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.main-goal-title {
-    margin: 10px 0 20px 0;
-    font-size: 28px;
-}
-
-.text-primary-color {
-    color: var(--primary);
-}
-
-.section-title-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-left: 10px;
-}
-
-.section-title-group.space-between {
-    justify-content: space-between;
-    margin-left: 0;
-    margin-bottom: 10px;
-}
-
-.link-action {
-    font-size: 12px;
-    color: var(--primary);
-    text-decoration: none;
-}
-
-.no-margin-bottom {
-    margin-bottom: 0 !important;
-}
-
-.small-label {
-    font-size: 11px;
-    color: var(--text-dim);
+/* Hide number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
     margin: 0;
 }
 
-.value-highlight {
-    font-weight: bold;
-    font-size: 18px;
-    margin: 5px 0;
-}
-
-.value-highlight.positive {
-    color: var(--primary);
-}
-
-.micro-text {
-    font-size: 10px;
-    color: var(--text-dim);
-    margin: 0;
-}
-
-.activity-content {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.activity-name {
-    margin: 0;
-    font-weight: 500;
-}
-
-.activity-meta {
-    margin: 0;
-    font-size: 11px;
-    color: var(--text-dim);
-}
-
-.bg-primary-icon {
-    background: var(--primary) !important;
-    color: #121212;
-}
-
-
-/* --- Nuevas clases para Auditoría y Textos Generales --- */
-
-.page-title {
-    font-size: 28px;
-    margin-bottom: 5px;
-}
-
-.page-subtitle {
-    color: var(--text-dim);
-    margin-bottom: 25px;
-}
-
-.card-header-flex {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.card-title-simple {
-    margin: 0;
-    font-size: 18px;
-}
-
-.status-icon-warning {
-    color: var(--danger);
-    font-size: 20px;
-}
-
-.delay-description {
-    text-align: center;
-    font-size: 13px;
-    color: var(--text-dim);
-    line-height: 1.5;
-    padding: 0 10px;
-}
-
-.section-header-row {
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    margin-bottom: 10px;
-}
-
-.text-bold {
-    font-weight: bold;
-}
-
-.text-dim-small {
-    font-size: 12px;
-    color: var(--text-dim);
-}
-
-/* --- Clases para Formularios y Configuración de Meta --- */
-
-.card-title-icon {
-    margin-top: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 18px;
-}
-
-.divider {
-    border: 0;
-    border-top: 1px solid #2c2c2c;
-    margin: 15px 0;
-}
-
-.form-label {
-    color: var(--text-dim);
-    font-size: 12px;
-    font-weight: bold;
-    display: block;
-}
-
-.form-description {
-    font-size: 13px;
-    color: var(--text-dim);
-    margin-bottom: 15px;
-}
-
-.mt-15 {
-    margin-top: 15px !important;
-}
-
-.info-badge-content {
-    display: flex;
-    flex-direction: column;
-}
-
-.info-badge-title {
-    font-weight: bold;
-    margin: 0;
-}
-
-.info-badge-text {
-    color: var(--text-dim) !important;
-    margin: 5px 0 0 0 !important;
-}
-
-/* --- Estilos para el estado vacío (Empty State) --- */
-
-.empty-state-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 60px 20px;
-    min-height: 50vh;
-}
-
-.empty-icon {
-    font-size: 64px;
-    margin-bottom: 20px;
-    filter: drop-shadow(0 0 10px rgba(0, 230, 118, 0.3));
-}
-
-.empty-title {
-    font-size: 24px;
-    margin-bottom: 10px;
-}
-
-.empty-description {
-    color: var(--text-dim);
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 30px;
-    max-width: 280px;
-}
-
-.btn-primary-center {
-    background-color: var(--primary);
-    color: #121212;
-    padding: 15px 30px;
-    border-radius: 12px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 16px;
-    transition: transform 0.2s ease;
-}
-
-.btn-primary-center:active {
-    transform: scale(0.95);
-}
-
-
-/* --- Estilos para Estrategia de Ahorro --- */
-
-.mt-10 {
-    margin-top: 10px !important;
-}
-
-.row.no-margin-bottom {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 0;
-}
-
-.col-input {
-    flex: 1;
-}
-
-.percentage-options {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.percent-chip {
-    flex: 1;
-    background: #2c2c2c;
-    border: 1px solid #444;
-    color: white;
-    padding: 8px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.percent-chip:hover {
-    border-color: var(--primary);
-    background: rgba(0, 230, 118, 0.1);
-}
-
-.percent-chip:focus {
-    background: var(--primary);
-    color: #121212;
-    border-color: var(--primary);
-}
-
-/* Ajuste para inputs numéricos cortos */
 input[type="number"] {
     -moz-appearance: textfield;
 }
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
+
+/* Estilos para el Visor de Cámara *//* ==================== CÁMARA GO-GOAL FINAL ==================== */
+
+/* Contenedor principal que centra el "celular" en pantallas grandes */
+.camera-body-fixed {
+    background-color: #000;
     margin: 0;
-}
-
-input[name="nombre_gasto"] {
-    margin-top: 8px;
-}
-
-/* --- Estilos para Registro Manual --- */
-
-.top-navigation {
-    margin-bottom: 20px;
-}
-
-.btn-back {
-    color: var(--primary);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.custom-select, .custom-textarea {
-    width: 100%;
-    background-color: #2c2c2c;
-    border: 1px solid #444;
-    border-radius: 10px;
-    padding: 12px 15px;
-    color: white;
-    font-size: 14px;
-    box-sizing: border-box;
-    margin-top: 8px;
-    font-family: inherit;
-}
-
-.custom-select:focus, .custom-textarea:focus {
-    outline: none;
-    border-color: var(--primary);
-}
-
-.custom-textarea {
-    height: 100px;
-    resize: none; /* Evita que el usuario cambie el tamaño manualmente */
-}
-
-
-/* --- Estilos específicos para la Pantalla de Escaneo --- */
-
-.no-padding {
-    padding-bottom: 0 !important;
-}
-
-.camera-preview-bg {
-    position: absolute; 
-    width: 100%; 
-    height: 100%; 
-    background: url('https://images.unsplash.com/photo-1554224155-1696413565d3?q=80&w=1000') center/cover;
-}
-
-.top-scanner-actions {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 50;
-}
-
-.btn-manual-entry {
-    background: rgba(0, 230, 118, 0.2);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--primary);
-    color: white;
-    padding: 10px 15px;
-    border-radius: 12px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
+    height: 100vh;
     display: flex;
-    align-items: center;
-    gap: 8px;
+    justify-content: center; 
+    overflow: hidden;
 }
 
-.nav-glass {
-    background: rgba(24, 24, 24, 0.8) !important;
-    backdrop-filter: blur(10px);
-}
-
-
-/* --- Mejoras para Registro Manual --- */
-
-.header-nav {
-    padding: 10px 5px;
-    margin-bottom: 10px;
-}
-
-.btn-back-styled {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--primary);
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 15px;
-    padding: 8px 0;
-}
-
-.btn-back-styled .arrow {
-    font-size: 20px;
-}
-
-.title-section {
-    margin-bottom: 25px;
-}
-
-#category-emoji {
-    font-size: 2.5rem; /* Aumenta significativamente el tamaño */
-    display: inline-block;
-    vertical-align: middle; /* Lo alinea mejor con el texto del título */
-    margin-right: 15px;
-    filter: drop-shadow(0 0 5px rgba(0, 230, 118, 0.2)); /* Le da un ligero brillo */
-}
-
-/* Arreglo para el error del SELECT blanco */
-.select-wrapper {
+/* El "cuerpo" del teléfono */
+.camera-container-fixed {
     position: relative;
     width: 100%;
-}
-
-.custom-select {
-    appearance: none; /* Quita el diseño por defecto del navegador */
-    -webkit-appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239aa0a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 15px center;
-    background-size: 18px;
-    padding-right: 45px !important;
-}
-
-/* Estilo para que las opciones del select sean oscuras en algunos navegadores */
-.custom-select option {
-    background-color: #2c2c2c;
-    color: white;
-}
-
-.centered-form {
+    max-width: 480px; 
+    height: calc(100vh - 85px);
+    /* MODIFICACIÓN: Imagen de fondo real vinculada */
+    background-color: #000;
+    background-size: cover;
+    background-position: center;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    align-items: center; /* Centra todo el contenido horizontalmente */
+    justify-content: center; /* Centra el marco de enfoque verticalmente */
 }
 
-.empty-activity {
-    text-align: center;
-    padding: 20px 0;
+/* Barra superior: Registro Manual y Flash */
+.cam-top-bar {
+    position: absolute;
+    top: 30px;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
 }
 
-.empty-activity .micro-text {
-    color: var(--text-dim);
-    font-style: italic;
+.btn-manual-pill {
+    background: #fff;
+    color: #000;
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.flash-icon-box {
+    background: var(--primary);
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    color: #000;
+}
+
+/* MARCO DE ENFOQUE: Ahora centrado automáticamente */
+.scanner-focus-area {
+    width: 260px;
+    height: 400px;
+    position: relative;
+    /* Eliminado el margin-top negativo para dejar que flexbox lo centre */
+}
+
+.focus-edge {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    border: 8px solid var(--primary);
+}
+
+/* MODIFICACIÓN: Esquinas con mayor redondez (40px) */
+.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 40px; }
+.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 40px; }
+.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 40px; }
+.br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 40px; }
+
+/* Barra inferior: Disparo y Galería */
+.cam-bottom-bar {
+    position: absolute;
+    bottom: 30px;
+    width: 85%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.main-shutter {
+    width: 85px;
+    height: 85px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.shutter-inner-circle {
+    width: 74px;
+    height: 74px;
+    border: 3px solid black;
+    border-radius: 50%;
+}
+
+.gallery-icon-v2 {
+    font-size: 32px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+}
+
+#webcam {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta el video al contenedor sin deformarlo */
+    z-index: 0; /* Lo mantiene detrás de los botones y el marco */
 }

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Go-Goal | Escanear Ticket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="camera-body-fixed">
+    
+    <div class="camera-container-fixed">
+        
+        <video id="webcam" autoplay playsinline></video>
+        
+        <div class="cam-top-bar">
+            <a href="{{ url_for('escanear') }}" class="btn-manual-pill">
+                📝 Registro Manual
+            </a>
+            <div class="flash-icon-box" id="btn-flash" style="cursor: pointer;">
+                ⚡
+            </div>
+        </div>
+
+        <div class="scanner-focus-area">
+            <div class="focus-edge tl"></div>
+            <div class="focus-edge tr"></div>
+            <div class="focus-edge bl"></div>
+            <div class="focus-edge br"></div>
+        </div>
+
+        <div class="cam-bottom-bar">
+            <div class="gallery-icon-v2" id="btn-gallery" style="cursor: pointer;">
+                🖼️
+            </div>
+            
+            <div class="main-shutter" id="btn-shutter" style="cursor: pointer;">
+                <div class="shutter-inner-circle"></div>
+            </div>
+            
+            <div style="width: 52px;"></div> </div>
+
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="{{ url_for('inicio') }}" class="nav-item">🏠<br>Inicio</a>
+        <a href="{{ url_for('escanear_camara') }}" class="nav-item active">📷<br>Registrar</a>
+        <a href="{{ url_for('auditoria') }}" class="nav-item">📊<br>Auditoría</a>
+        <a href="{{ url_for('meta') }}" class="nav-item">⚙️<br>Meta</a>
+    </nav>
+
+    <canvas id="photo-canvas" style="display: none;"></canvas>
+    <input type="file" id="file-input" accept="image/*" style="display: none;">
+
+    <script>
+        const video = document.getElementById('webcam');
+        const canvas = document.getElementById('photo-canvas');
+        const btnShutter = document.getElementById('btn-shutter');
+        const btnFlash = document.getElementById('btn-flash');
+        const btnGallery = document.getElementById('btn-gallery');
+        const fileInput = document.getElementById('file-input');
+
+        let videoStream = null;
+        let flashOn = false;
+
+        // 1. INICIAR CÁMARA (Alta resolución)
+        async function startCamera() {
+            try {
+                videoStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        facingMode: "environment",
+                        width: { ideal: 1920, max: 3840 },
+                        height: { ideal: 1080, max: 2160 },
+                        advanced: [{ focusMode: "continuous" }]
+                    }, 
+                    audio: false 
+                });
+                video.srcObject = videoStream;
+            } catch (err) {
+                console.error("Error al acceder a la cámara: ", err);
+                alert("No se pudo acceder a la cámara. Asegúrate de dar permisos en tu navegador.");
+            }
+        }
+
+        // 2. FUNCIÓN DEL FLASH
+        btnFlash.addEventListener('click', async () => {
+            if (!videoStream) return;
+            
+            const track = videoStream.getVideoTracks()[0];
+            const capabilities = track.getCapabilities();
+
+            if (capabilities.torch) {
+                flashOn = !flashOn;
+                try {
+                    await track.applyConstraints({ advanced: [{ torch: flashOn }] });
+                    btnFlash.style.backgroundColor = flashOn ? "#fff" : "var(--primary)";
+                } catch (e) {
+                    console.error("No se pudo activar la linterna", e);
+                }
+            } else {
+                alert("Tu navegador o dispositivo no permite encender el flash desde aquí.");
+            }
+        });
+
+        // 3. FUNCIÓN: TOMAR FOTO CON LA CÁMARA
+        btnShutter.addEventListener('click', async () => {
+            if (!videoStream) return;
+
+            // Destello visual blanco
+            const container = document.querySelector('.camera-container-fixed');
+            const originalBg = container.style.backgroundColor;
+            container.style.backgroundColor = "white";
+            setTimeout(() => { container.style.backgroundColor = originalBg || "black"; }, 100);
+
+            // Congelar cámara
+            video.pause();
+
+            // Extraer foto
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const imageData = canvas.toDataURL('image/jpeg', 0.8);
+
+            // Llamar a la función que la envía a la IA
+            await enviarImagenAFlask(imageData);
+        });
+
+        // 4. FUNCIÓN: SUBIR FOTO DESDE LA GALERÍA
+        btnGallery.addEventListener('click', () => {
+            fileInput.click(); // Abre la galería del celular
+        });
+
+        fileInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                const imageData = e.target.result;
+
+                // Congelar la cámara de fondo
+                if (videoStream) video.pause();
+                
+                // Destello verde para indicar que se seleccionó la imagen
+                const container = document.querySelector('.camera-container-fixed');
+                const originalBg = container.style.backgroundColor;
+                container.style.backgroundColor = "#4CAF50"; 
+                setTimeout(() => { container.style.backgroundColor = originalBg || "black"; }, 150);
+
+                // Llamar a la función que la envía a la IA
+                await enviarImagenAFlask(imageData);
+                
+                // Limpiar el input para permitir elegir la misma foto si hubo error
+                fileInput.value = '';
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // 5. FUNCIÓN CENTRALIZADA: CONEXIÓN CON FLASK Y GEMINI
+        async function enviarImagenAFlask(imageData) {
+            try {
+                const response = await fetch('/procesar_ticket', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ image: imageData })
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    try {
+                        // Leer datos de la IA y armar el enlace
+                        const datos = JSON.parse(result.mensaje);
+                        const urlParams = new URLSearchParams({
+                            monto: datos.monto,
+                            concepto: datos.concepto,
+                            categoria: datos.categoria,
+                            tipo: datos.tipo
+                        });
+                        
+                        // Redirigir al formulario
+                        window.location.href = `/escanear?${urlParams.toString()}`;
+                        
+                    } catch (parseError) {
+                        console.error("Error al leer JSON de la IA:", parseError);
+                        alert("La IA no pudo procesar claramente la imagen. Intenta de nuevo con mejor iluminación.");
+                        if (videoStream) video.play(); // Volver a prender la cámara
+                    }
+                } else {
+                    alert("❌ Error: " + result.mensaje);
+                    if (videoStream) video.play();
+                }
+            } catch (error) {
+                console.error("Error en la conexión:", error);
+                alert("❌ Problema de conexión. Asegúrate de que Ngrok y Flask estén corriendo.");
+                if (videoStream) video.play();
+            }
+        }
+
+        // Encender la cámara al cargar la pantalla
+        window.addEventListener('load', startCamera);
+    </script>
+</body>
+</html>
